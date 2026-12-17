@@ -1,0 +1,792 @@
+---
+title: "Introductory Statistics for Health Sciences, Part 2"
+subtitle: "Choosing tests and reading results"
+author: "Dr. Arun Mitra Peddireddy"
+institute: "Department of Community & Family Medicine, AIIMS Bibinagar"
+date: today
+format:
+  revealjs:
+    slide-number: true
+    logo: aiims_bibinagar_logo.png
+    css: style.css
+    embed-resources: true
+---
+
+## Where Part 1 ended
+
+Part 1 ended with sampling variation, the standard error and the 95% confidence interval.
+
+Part 1 slides: <https://drarunmitra.github.io/intro-statistics-part1-describing-data/>
+
+Part 2 uses them to answer research questions:
+
+- Is the difference we see in a sample real, or sampling variation?
+- Which test fits my data?
+- What do the numbers in a journal article mean?
+
+## Two results: which one would you act on?
+
+::: {.callout-note appearance="simple"}
+Hypothetical trials of two blood pressure drugs.
+:::
+
+| | Trial A (20 per arm) | Trial B (5,000 per arm) |
+|---|---|---|
+| Fall in systolic BP vs placebo | 10 mmHg | 2 mmHg |
+| 95% CI | -1 to 21 mmHg | 1 to 3 mmHg |
+| p-value | 0.07 | < 0.001 |
+
+. . .
+
+We will come back to this at the end of the session.
+
+## What you will be able to do {.smaller}
+
+By the end of this session you can:
+
+1. Explain a p-value, type I and type II error, and power
+2. Choose a test: one or two variables, independent or repeated, parametric or not
+3. Read an effect size, its 95% CI and its p-value in a journal article
+4. Interpret risk ratios, odds ratios and hazard ratios
+5. Spot common statistical errors in published results
+
+## Roadmap
+
+1. Hypothesis testing in brief
+2. Choosing the test
+3. Reading results in journal articles
+
+## Hypothesis testing
+
+![](images/hypothesis_testing_steps.png){fig-alt="Five steps of hypothesis testing: formulating hypotheses, determining confidence and significance levels, selecting a statistical test, applying the statistical test, analyzing the outputs." fig-align="center"}
+
+## Null and alternative hypothesis
+
+- [Null hypothesis (H0):]{.important} no difference, no association, no effect
+- [Alternative hypothesis (H1):]{.important} there is a difference, association or effect
+- We test whether the data are compatible with H0
+
+::: {.callout-note appearance="simple"}
+**Example.** H0: mean haemoglobin is the same in women who took iron and women who took placebo. H1: the means differ.
+:::
+
+## The question behind a p-value
+
+![](images/horst/t_test_4.jpg){fig-alt="Two sample distributions. If both samples came from populations with the same mean, what is the probability of getting two sample means at least this different?" fig-align="center" height="470"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+
+## That is the p-value
+
+![](images/horst/t_test_5.jpg){fig-alt="Example: a two-sample t-test gives p equals 0.03, which means there is a 3% chance of getting sample means at least this different if the samples came from populations with the same mean." fig-align="center" height="470"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+
+## Smaller p, stronger evidence against H0
+
+![](images/horst/t_test_6.jpg){fig-alt="Schematic of pairs of sample distributions. As the samples move further apart, the p-value falls from 0.75 to 0.00001, and the evidence of a difference between population means grows." fig-align="center" height="380"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+
+## The significance level
+
+![](images/horst/t_test_8.jpg){fig-alt="Text card: when our p-value is below the chosen significance level alpha, usually 0.05, there is enough evidence to say the samples likely come from populations with unequal means." fig-align="center" height="470"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+
+## What a p-value is not
+
+::: {.callout-warning appearance="simple"}
+- It is not the probability that H0 is true
+- It is not the size of the effect
+- It is not the chance that the result happened 'by chance'
+- p > 0.05 does not prove there is no effect
+:::
+
+::: {.callout-note appearance="simple"}
+Always read the p-value together with the effect size and its 95% CI.
+:::
+
+## Type I error
+
+![](images/horst/type_1_errors.jpg){fig-alt="A large population curve with two small samples in the tails. A type I error is finding a difference when the samples actually come from the same population, here with p equals 0.02." fig-align="center" height="330"}
+
+A false positive. Its long-run rate is set by the significance level (alpha, usually 0.05).
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+
+## Type II error
+
+![](images/horst/type_2_errors.jpg){fig-alt="Two distinct populations whose small samples overlap. A type II error is failing to detect a difference that exists, here with p equals 0.31." fig-align="center" height="360"}
+
+A false negative. Power = 1 - P(type II error). Small samples have low power.
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+
+## Power and sample size
+
+- Power: the chance of detecting a real effect of a given size
+- A common target is 80% or 90%
+- Power depends on the effect size, the SD, the sample size and alpha
+- Decide the sample size before the study, not after
+
+::: {.callout-note appearance="simple"}
+See the Sample Size Estimation lecture for the calculations: <https://drarunmitra.github.io/sample-size-sampling-lecture/>
+:::
+
+## Three questions pick the test
+
+1. [What type is the outcome?]{.important} Numerical, categorical, or time to event
+2. [How many groups or time points?]{.important} One group, two groups, three or more
+3. [Independent or related?]{.important} Different people in each group, or the same people measured again, or matched pairs
+
+Then check one more thing: are the assumptions of the parametric test met?
+
+## Parametric or non-parametric? {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Parametric tests**
+
+- Assume the data (or the differences, or the residuals) follow a known distribution, usually normal
+- Compare means
+- More power when the assumptions hold
+:::
+
+::: {.column width="50%"}
+**Non-parametric tests**
+
+- Make few assumptions
+- Work with ranks, so they handle skew, outliers and ordinal data
+- Compare medians or rank distributions
+- Slightly less power when data are normal
+:::
+
+::::
+
+Use a non-parametric test when the outcome is ordinal, clearly skewed in a small sample, or has extreme outliers.
+
+## How to check normality {.smaller}
+
+- Look first: histogram, box plot and Q-Q plot of the outcome (or of the paired differences)
+- Test second: Shapiro-Wilk, a formal test of normality
+- With a small n the test has little power. With a large n it flags trivial departures.
+- For the t-test, the central limit theorem helps once each group has a reasonable number of observations (roughly 30 or more) unless the data are strongly skewed
+- Do not choose the test by trying both and keeping the lower p-value
+
+::: {.callout-note appearance="simple"}
+Decide the plan in the protocol, and say in the paper which test you used and why.
+:::
+
+## Numerical outcome: the test finder {.smaller}
+
+| Design | Parametric | Non-parametric |
+|---|---|---|
+| One group vs a fixed value | One-sample t-test | Wilcoxon signed-rank test |
+| Two independent groups | Independent t-test (Welch) | Mann-Whitney U test |
+| Two related measurements (before/after, matched) | Paired t-test | Wilcoxon signed-rank test |
+| Three or more independent groups | One-way ANOVA | Kruskal-Wallis test |
+| Three or more repeated measurements | Repeated-measures ANOVA | Friedman test |
+
+## Categorical outcome: the test finder {.smaller}
+
+| Design | Usual test | Small numbers or related data |
+|---|---|---|
+| One group vs a fixed proportion | z-test | Exact binomial test |
+| Two or more independent groups | Chi-square test | Fisher's exact test |
+| Two related measurements (paired binary) | McNemar test | Exact McNemar |
+| Three or more repeated binary measurements | Cochran's Q test | |
+| Ordered groups (trend) | Chi-square test for trend | |
+| Ordinal outcome, two or more groups | Mann-Whitney or Kruskal-Wallis | |
+
+## Two variables: which test? {.smaller}
+
+| Outcome | Exposure | Independent groups | Related groups |
+|---|---|---|---|
+| Numerical | Categorical, 2 groups | t-test or Mann-Whitney | Paired t-test or Wilcoxon |
+| Numerical | Categorical, 3+ groups | ANOVA or Kruskal-Wallis | Repeated-measures ANOVA or Friedman |
+| Numerical | Numerical | Pearson or Spearman correlation, linear regression | |
+| Categorical | Categorical | Chi-square or Fisher | McNemar |
+| Time to event | Categorical | Kaplan-Meier and log-rank | |
+
+## One numerical variable vs a fixed value {.smaller}
+
+**Question:** Does the mean in one group differ from a known standard?
+
+**Example:** Is the mean haemoglobin of 60 pregnant women different from 11 g/dL?
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Parametric:** one-sample t-test. Report: mean (SD), difference from 11 with 95% CI.
+:::
+:::
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Non-parametric:** Wilcoxon signed-rank test (one sample). Report: median (IQR), p-value.
+:::
+:::
+
+::::
+
+## Two independent groups, numerical outcome {.smaller}
+
+**Question:** Do two separate groups differ?
+
+**Example:** Systolic BP in patients given drug A versus drug B, different patients in each arm.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Parametric:** independent-samples t-test. Welch's version does not need equal variances and is a safe default. Report: mean (SD) per group, mean difference with 95% CI, p.
+:::
+:::
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Non-parametric:** Mann-Whitney U test (Wilcoxon rank-sum). Report: median (IQR) per group, p. Add a median difference with CI if you can.
+:::
+:::
+
+::::
+
+## Two related measurements, numerical outcome {.smaller}
+
+**Question:** Did the same people change between two time points, or do matched pairs differ?
+
+**Example:** BP before and after a lifestyle programme in the same 40 patients.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Parametric:** paired t-test. The differences should be roughly normal. Report: mean difference with 95% CI, p.
+:::
+:::
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Non-parametric:** Wilcoxon signed-rank test. Report: median difference (IQR), p.
+:::
+:::
+
+::::
+
+::: {.callout-warning appearance="simple"}
+Using an independent-samples test on paired data wastes information and gives the wrong answer.
+:::
+
+## Three or more independent groups {.smaller}
+
+**Example:** Haemoglobin in women on three different iron regimens.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Parametric:** one-way ANOVA, then post-hoc tests (Tukey or Bonferroni). Report: group means (SD), overall p, pairwise differences with 95% CI.
+:::
+:::
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Non-parametric:** Kruskal-Wallis test, then Dunn's test. Report: group medians (IQR), overall p, adjusted pairwise p.
+:::
+:::
+
+::::
+
+::: {.callout-warning appearance="simple"}
+Do not run many separate t-tests. Each extra test adds to the chance of a false positive.
+:::
+
+## Three or more repeated measurements {.smaller}
+
+**Example:** BP in the same patients at baseline, 1 month and 3 months.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Parametric:** repeated-measures ANOVA. Check sphericity; if it fails, use the Greenhouse-Geisser correction.
+:::
+:::
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Non-parametric:** Friedman test, then pairwise Wilcoxon tests with a correction for multiple testing.
+:::
+:::
+
+::::
+
+::: {.callout-note appearance="simple"}
+For missing visits, several groups, or adjustment for other variables, use a linear mixed-effects model.
+:::
+
+## One categorical variable {.smaller}
+
+**Question:** Is the proportion different from a known value?
+
+**Example:** 48 of 120 children are anaemic (40%). Is this different from the state figure of 30%?
+
+- Exact binomial test, or the normal approximation (z-test) for larger samples
+- Report: proportion with a 95% CI (for example Wilson or exact)
+
+## Two categorical variables: chi-square and Fisher {.smaller}
+
+**Example:** Treatment (new vs standard) and cure (yes/no) in different patients.
+
+- Chi-square test: compares observed counts with the counts expected if there were no association
+- Fisher's exact test: when an expected count is below 5 in any cell, or the total is small
+- The p-value only says whether there is an association. Report an effect measure too:
+
+| Effect measure | Meaning |
+|---|---|
+| Risk difference | Difference in the proportions |
+| Risk ratio (RR) | Ratio of the risks |
+| Odds ratio (OR) | Ratio of the odds |
+
+## Related categorical data
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**McNemar test:** the same people classified twice (before and after), or matched pairs, with a yes/no outcome.
+:::
+:::
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Cochran's Q test:** the same people with a yes/no outcome at three or more time points.
+:::
+:::
+
+::::
+
+::: {.callout-note appearance="simple"}
+**Example.** Did the proportion with a positive screening test change after training, in the same 100 clinics? Use McNemar.
+:::
+
+## Two numerical variables: correlation {.smaller}
+
+:::: {.columns}
+
+::: {.column width="55%"}
+- [Pearson r:]{.important} straight-line relationship; both variables roughly normal
+- [Spearman rho:]{.important} rank-based; works for skew, outliers and ordinal data
+- r runs from -1 to +1. 0 means no linear relationship.
+- Report r with its 95% CI, not only the p-value
+:::
+
+::: {.column width="45%"}
+![](images/other/correlation_examples.png){fig-alt="Scatter plots of correlation from 1 to -1, and examples where the correlation is 0 but a clear non-linear pattern exists." fig-align="center"}
+
+<small>Image: DenisBoigelot, CC0, via Wikimedia Commons</small>
+:::
+
+::::
+
+## Correlation is not causation
+
+![](images/other/xkcd_552.png){fig-alt="xkcd comic 552, Correlation. One person says they used to think correlation implied causation, then took a statistics class. The other says the class helped; the first replies maybe." fig-align="center" height="300"}
+
+<small>xkcd.com/552 by Randall Munroe, CC BY-NC 2.5</small>
+
+## Simple linear regression
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](images/horst/dragons_continuous.jpg){fig-alt="Two cartoon dragons on scales. Weight in tons equals 2.4 plus 0.3 times height. If all other variables are constant, we expect a dragon one foot taller to weigh 0.3 tons more, on average." fig-align="center"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+:::
+
+::: {.column width="50%"}
+- Predicts a numerical outcome from one or more variables
+- The slope: the average change in the outcome for a 1-unit change in the predictor
+- Report: slope with 95% CI, and R² for how much variation is explained
+:::
+
+::::
+
+
+## Residuals
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](images/horst/dragon_residual.jpg){fig-alt="A dragon on a scale. The model predicts a weight of 3.9 tons but the actual weight is 4.2 tons. The residual, actual minus predicted, is 0.3 tons." fig-align="center"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+:::
+
+::: {.column width="50%"}
+A residual is the actual value minus the predicted value.
+
+For a sound model, residuals are roughly normal with a constant spread and no pattern.
+:::
+
+::::
+
+
+## Do not forget confounding
+
+![](images/other/simpson.png){fig-alt="Scatter plot with two groups. Within each group the line slopes up, but the overall line slopes down: Simpson's paradox." fig-align="center" height="320"}
+
+The pooled trend can be the opposite of the trend within groups. This is why we adjust for confounders.
+
+<small>Image: Schutz, public domain, via Wikimedia Commons</small>
+
+## Many variables: which regression? {.smaller}
+
+| Outcome | Model | Effect reported |
+|---|---|---|
+| Numerical | Linear regression | Mean difference (coefficient) |
+| Binary | Logistic regression | Adjusted odds ratio (aOR) |
+| Count or rate | Poisson or negative binomial regression | Rate ratio |
+| Time to event | Cox regression | Hazard ratio (HR) |
+
+::: {.callout-note appearance="simple"}
+'Adjusted' means the other variables in the model are held constant.
+:::
+
+## Time to event {.smaller}
+
+:::: {.columns}
+
+::: {.column width="55%"}
+- Outcome is the time until an event (death, relapse, discharge); some people are still event-free at the end (censored)
+- [Kaplan-Meier curve:]{.important} describes survival over time
+- [Log-rank test:]{.important} compares curves between groups
+- [Cox regression:]{.important} gives the hazard ratio, and adjusts for other variables
+:::
+
+::: {.column width="45%"}
+![](images/other/km_sample.png){fig-alt="Kaplan-Meier estimator plot: a stepped survival curve falling over 140 days, with dotted confidence bounds and tick marks for censored patients." fig-align="center"}
+
+<small>Image: Accountalive, CC0, via Wikimedia Commons</small>
+:::
+
+::::
+
+## Agreement between two methods or raters {.smaller}
+
+- Do not use correlation for agreement. Two methods can correlate perfectly and still disagree.
+
+| Data | Method |
+|---|---|
+| Categorical ratings (two raters) | Cohen's kappa |
+| Numerical measurements, repeat or inter-rater | Intraclass correlation coefficient (ICC) |
+| Numerical, two methods | Bland-Altman plot with limits of agreement |
+
+Diagnostic accuracy (sensitivity, specificity, ROC curve) is covered in the screening tests lecture.
+
+## Test finder: summary {.smaller}
+
+1. Name the [outcome]{.important}: numerical, categorical, or time to event
+2. Count the [groups]{.important} or time points
+3. Decide [independent or related]{.important}
+4. Check the [assumptions]{.important}: normal and no big outliers means parametric; otherwise non-parametric
+5. Pick the test from the finder tables
+6. Report the [effect size, 95% CI and p-value]{.important}
+
+## Anatomy of a result
+
+::: {.callout-note appearance="simple"}
+'Overall, 482 patients (22.9%) in the dexamethasone group and 1110 patients (25.7%) in the usual care group died within 28 days (age-adjusted rate ratio, 0.83; 95% CI, 0.75 to 0.93; P<0.001).'
+:::
+
+- [Effect size:]{.important} rate ratio 0.83, about 17% lower mortality rate
+- [Precision:]{.important} 95% CI 0.75 to 0.93, which does not include 1 (no effect)
+- [p-value:]{.important} < 0.001, so the data are not compatible with no effect
+
+<small>Source: RECOVERY Collaborative Group, N Engl J Med, doi:10.1056/NEJMoa2021436 (abstract).</small>
+
+## Read every result in four steps
+
+1. What is being compared, and which outcome?
+2. [Direction and size:]{.important} what is the effect estimate?
+3. [Precision:]{.important} what does the 95% CI include?
+4. [Null value:]{.important} does the CI contain it? Ratios: 1. Differences: 0.
+
+Only then look at the p-value, and ask whether the effect is large enough to matter.
+
+## Relative measures: RR, OR, HR {.smaller}
+
+| Measure | Typical design | 'No effect' value | Reads as |
+|---|---|---|---|
+| Risk ratio (RR) | Cohort, trial | 1 | Risk in exposed / risk in unexposed |
+| Odds ratio (OR) | Case-control, logistic regression | 1 | Odds in exposed / odds in unexposed |
+| Hazard ratio (HR) | Time-to-event (Cox) | 1 | Ratio of event rates at any moment |
+
+- Above 1: higher risk, odds or rate. Below 1: lower.
+- CI includes 1: not statistically significant.
+
+## Worked example: a 2x2 table {.smaller}
+
+RECOVERY trial, 28-day death (counts from the abstract; the calculations are ours, crude, not age-adjusted):
+
+| | Died | Survived | Total |
+|---|---|---|---|
+| Dexamethasone | 482 | 1622 | 2104 |
+| Usual care | 1110 | 3211 | 4321 |
+
+- Risk: 482/2104 = 22.9% and 1110/4321 = 25.7%
+- RR = 22.9 / 25.7 = [0.89]{.important} (95% CI 0.81 to 0.98)
+- OR = (482/1622) / (1110/3211) = [0.86]{.important}
+- Risk difference = [-2.8 percentage points]{.important}; NNT = 1 / 0.028 ≈ [36]{.important}
+
+::: {.notes}
+Crude figures computed from the counts in the published abstract. The published figure of 0.83 is an age-adjusted rate ratio, so it differs.
+:::
+
+## OR is not RR when the outcome is common {.smaller}
+
+| Risk in exposed | Risk in unexposed | RR | OR |
+|---|---|---|---|
+| 2% | 1% | 2.0 | 2.02 |
+| 40% | 20% | 2.0 | 2.67 |
+
+- Hypothetical numbers.
+- When the outcome is rare, OR is close to RR.
+- When the outcome is common, OR is further from 1 than RR.
+- Say 'higher odds', not 'higher risk', when you report an OR.
+
+## Case-control study: reading an odds ratio {.smaller}
+
+'Compared with non-tobacco users, exclusive bidi smokers (82 cases, 30 controls) had three times higher odds (adjusted OR 3.11 [95% CI 1.86 to 5.31]).'
+
+- Cases: 2037. Controls: 2066. Tobacco users: 608 cases and 364 controls.
+- Our crude OR from the counts: (82 × 1702) / (30 × 1429) = [3.26]{.important} (95% CI 2.13 to 4.98)
+- The adjusted OR (3.11) is close to the crude OR. Adjustment for confounders changed little.
+- Both CIs are far from 1. Observational design: an association, not proof of cause.
+
+<small>Source: Lancet Reg Health Southeast Asia 2026, doi:10.1016/j.lansea.2026.100796 (abstract).</small>
+
+## Differences: a CI that excludes 0, and one that includes 0 {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.callout-note appearance="simple"}
+**Weight change, semaglutide vs placebo (68 weeks)**
+
+Difference -12.4 percentage points (95% CI -13.4 to -11.5; P<0.001).
+
+CI excludes 0 and is narrow. Clear, precise benefit.
+
+<small>doi:10.1056/NEJMoa2032183</small>
+:::
+:::
+
+::: {.column width="50%"}
+::: {.callout-note appearance="simple"}
+**Covid-19 after exposure, hydroxychloroquine vs placebo**
+
+Absolute difference -2.4 percentage points (95% CI -7.0 to 2.2; P = 0.35).
+
+CI includes 0, so no significant difference. The CI still allows a benefit and a harm. Not proof of no effect.
+
+<small>doi:10.1056/NEJMoa2016638</small>
+:::
+:::
+
+::::
+
+## Hazard ratio from a trial {.smaller}
+
+'The rate of the primary composite outcome was lower with intensive treatment (1.65% per year vs 2.19% per year; hazard ratio 0.75; 95% CI 0.64 to 0.89; P<0.001).' All-cause mortality: HR 0.73 (95% CI 0.60 to 0.90; P=0.003).
+
+- HR 0.75: at any moment, the event rate with intensive treatment was about 25% lower
+- It is not '25% longer survival' and not '25% fewer people affected'
+- The absolute rates (1.65% vs 2.19% per year) show the size in real terms
+
+<small>Source: SPRINT Research Group, N Engl J Med 2015, doi:10.1056/NEJMoa1511939 (abstract).</small>
+
+## A forest plot: the same trial, four groups
+
+![](images/forest_recovery.png){fig-alt="Forest plot of rate ratios with 95% confidence intervals for 28-day mortality: all patients 0.83, invasive ventilation 0.64, oxygen only 0.82, no respiratory support 1.19. The last interval crosses 1." fig-align="center"}
+
+Each line is a CI, the square is the estimate, the vertical line is no effect. A CI that touches the line is not significant.
+
+::: {.notes}
+Drawn by us from the rate ratios and CIs in the published abstract. Code: scripts/make_figures.py.
+:::
+
+## Statistically significant is not the same as important
+
+![](images/ci_scenarios.png){fig-alt="Four hypothetical confidence intervals plotted against the line of no effect and a dashed line for the smallest difference that matters: A significant and important, B significant but trivial, C not significant but too imprecise, D not significant and precisely small." fig-align="center"}
+
+Ask two questions: is the CI away from no effect? Is the whole CI beyond the smallest difference that matters?
+
+## Back to the two trials {.smaller}
+
+| | Trial A (20 per arm) | Trial B (5,000 per arm) |
+|---|---|---|
+| Fall in systolic BP vs placebo | 10 mmHg | 2 mmHg |
+| 95% CI | -1 to 21 mmHg | 1 to 3 mmHg |
+| p-value | 0.07 | < 0.001 |
+
+- Trial B: significant, but the effect may be too small to matter. Scenario B in the last figure.
+- Trial A: not significant, but a large benefit is still possible. Scenario C. Too small to tell.
+
+## Activity: read these results {.smaller}
+
+For each line: effect measure? direction? CI against the null? significant? meaning?
+
+1. Dexamethasone, patients with no respiratory support: rate ratio 1.19 (95% CI 0.92 to 1.55)
+2. Intensive BP control, all-cause mortality: HR 0.73 (95% CI 0.60 to 0.90; P=0.003)
+3. Dual bidi and smokeless tobacco use and cancer: aOR 3.88 (95% CI 2.11 to 7.36)
+4. Hydroxychloroquine prophylaxis: absolute difference -2.4 percentage points (95% CI -7.0 to 2.2; P=0.35)
+
+. . .
+
+::: {.callout-tip appearance="simple"}
+1: ratio, above 1, CI includes 1, not significant, no clear effect either way. 2: ratio, below 1, excludes 1, fewer deaths. 3: odds ratio, CI far above 1, higher odds in an observational study. 4: difference, CI includes 0, not significant, inconclusive.
+:::
+
+## Multiple testing and p-hacking {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](images/other/xkcd_882.png){fig-alt="xkcd comic 882, Significant. Scientists test 20 jelly bean colours against acne and find one colour with p below 0.05; the news reports that green jelly beans are linked to acne." fig-align="center" height="430"}
+:::
+
+::: {.column width="50%"}
+- Test 20 things at p < 0.05 and about 1 will be 'significant' by chance alone
+- Declare the main outcome and test in advance
+- Correct for many comparisons (for example Bonferroni)
+- Call subgroup and extra analyses exploratory
+
+<small>xkcd.com/882 by Randall Munroe, CC BY-NC 2.5</small>
+:::
+
+::::
+
+## Spin around the p-value
+
+![](images/other/xkcd_1478.png){fig-alt="xkcd comic 1478, P-Values. A table of p-values and wording, from highly significant at 0.001 to 'hey, look at this interesting subgroup analysis' at 0.1 and above." fig-align="center" height="340"}
+
+Report the exact p-value and the CI. Do not describe p = 0.06 as 'almost significant'.
+
+<small>xkcd.com/1478 by Randall Munroe, CC BY-NC 2.5</small>
+
+## Common errors to look for {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Mean and SD for skewed data
+- SE shown where SD was meant
+- Independent test on paired data
+- Many t-tests instead of ANOVA
+- Chi-square with small expected counts
+- Dividing a numerical variable into groups without reason
+:::
+
+::: {.column width="50%"}
+- Correlation reported as cause
+- No CI, only p-values
+- 'No difference' claimed from a non-significant result in a small study
+- OR described as risk when the outcome is common
+- Missing data ignored, no mention of outliers
+- Many outcomes and subgroups, no correction
+:::
+
+::::
+
+## How to read Table 1 and Table 2 {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Table 1: who was studied**
+
+- Rows: participant characteristics
+- Numerical: mean (SD) or median (IQR). Categorical: n (%)
+- In a randomised trial, check that the groups look alike
+- In an observational study, differences hint at confounding
+:::
+
+::: {.column width="50%"}
+**Table 2 onward: what was found**
+
+- Effect size with 95% CI first
+- Is the estimate crude or adjusted? For what?
+- Number analysed in each row
+- How was missing data handled?
+:::
+
+::::
+
+## Writing the statistics up {.smaller}
+
+- Name each test, and say why it was chosen
+- State the significance level and whether tests were two-sided
+- Name the software and version
+- Report effect size, 95% CI, and exact p-value (p < 0.001 for very small values)
+- Follow the SAMPL guidelines for statistical reporting
+
+::: {.callout-note appearance="simple"}
+**Template.** 'Mean haemoglobin was X g/dL (SD Y) in group A and Z g/dL (SD W) in group B (mean difference D, 95% CI L to U; independent-samples t-test, p = P).'
+:::
+
+## Tools for data analysis
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Excel
+- SPSS
+- STATA
+:::
+
+::: {.column width="50%"}
+- Jamovi
+- Tableau
+- R / Python / Julia
+:::
+
+::::
+
+Jamovi is free and point-and-click: <https://www.jamovi.org>
+
+## Quiz {.smaller}
+
+1. Same patients, BP at baseline and at 3 months, roughly normal differences. Which test? [Paired t-test]{.fragment}
+2. Three independent groups, outcome clearly not normal. Which test? [Kruskal-Wallis]{.fragment}
+3. A case-control study reports OR 2.1 (95% CI 0.9 to 4.8). Significant? [No. The CI includes 1]{.fragment}
+4. Two categorical variables, one expected cell count is 3. Which test? [Fisher's exact test]{.fragment}
+5. Cohort study: RR 0.80 (95% CI 0.65 to 0.98). What does it mean? [About 20% lower risk; the CI excludes 1]{.fragment}
+
+## Take-home points
+
+- Choose the test by outcome type, number of groups, independent or related, and assumptions
+- Read the effect size and its 95% CI before the p-value
+- Ratios have a null of 1. Differences have a null of 0
+- OR is not RR when the outcome is common
+- Significant is not the same as important, and not significant is not the same as no effect
+- Plan the analysis in advance, and be careful with many tests and subgroups
+
+## References and credits {.smaller}
+
+- RECOVERY Collaborative Group. Dexamethasone in hospitalized patients with Covid-19. doi:10.1056/NEJMoa2021436
+- Boulware DR, et al. Hydroxychloroquine as postexposure prophylaxis for Covid-19. doi:10.1056/NEJMoa2016638
+- SPRINT Research Group. Intensive versus standard blood-pressure control. doi:10.1056/NEJMoa1511939
+- Wilding JPH, et al. Once-weekly semaglutide in adults with overweight or obesity. doi:10.1056/NEJMoa2032183
+- Association of bidi smoking and tobacco-use patterns with cancer risk in India. Lancet Reg Health Southeast Asia, 2026. doi:10.1016/j.lansea.2026.100796
+- Illustrations: Allison Horst (CC BY 4.0); Wikimedia Commons files by Schutz, DenisBoigelot, Accountalive (licences as shown on each slide); xkcd by Randall Munroe (CC BY-NC 2.5)
+
+## Questions? {.center}
+
+::: {.center}
+Thank you
+:::
